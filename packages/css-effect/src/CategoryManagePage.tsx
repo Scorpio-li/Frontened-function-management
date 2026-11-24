@@ -21,7 +21,9 @@ import {
 export const CSS_EFFECTS_PAGE_CSS = `
 /* ===== 页面骨架 ===== */
 .ffm-effects-page {
-  height: 100%;
+  /* 抵消宿主 .app-main 的内边距，铺满整个内容区（100vh），避免外层滚动与底部空白 */
+  height: calc(100% + 80px);
+  margin: -32px -40px -48px;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -37,12 +39,31 @@ export const CSS_EFFECTS_PAGE_CSS = `
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 20px 24px 24px;
+  padding: 24px 24px 24px;
+  box-sizing: border-box;
+}
+/* 分类效果页：顶部工具栏固定，只有下方效果列表滚动 */
+.ffm-effects-page__fixed {
+  flex: none;
+  padding: 20px 24px 0;
+  box-sizing: border-box;
+}
+.ffm-effects-list-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
   box-sizing: border-box;
 }
 @media (max-width: 860px) {
-  .ffm-effects-page { height: auto; overflow: visible; }
+  .ffm-effects-page {
+    height: auto;
+    margin: 0;
+    overflow: visible;
+  }
   .ffm-effects-page__scroll { flex: none; overflow: visible; }
+  .ffm-effects-page__fixed { padding: 16px 16px 0; }
+  .ffm-effects-list-scroll { flex: none; overflow: visible; padding: 12px 16px 24px; }
   .ffm-effects-main__actions { flex-wrap: wrap; }
 }
 .ffm-effects-main__header {

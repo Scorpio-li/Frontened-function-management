@@ -224,7 +224,8 @@ export function CategoryEffectsPage() {
 
   return (
     <div className="ffm-effects-page">
-      <div className="ffm-effects-page__scroll">
+      {/* 头部工具栏固定，不随效果列表滚动 */}
+      <div className="ffm-effects-page__fixed">
         <button type="button" className="ffm-effects-back" onClick={() => navigate('/css-effect')}>
           ← 分类管理
         </button>
@@ -294,7 +295,10 @@ export function CategoryEffectsPage() {
             </button>
           </div>
         )}
+      </div>
 
+      {/* 只有效果列表区域在高度超出时滚动 */}
+      <div className="ffm-effects-list-scroll">
         {loading ? (
           <div className="ffm-effects-empty">加载中…</div>
         ) : effects.length === 0 ? (
@@ -338,44 +342,44 @@ export function CategoryEffectsPage() {
             ))}
           </div>
         )}
-
-        {codeEffect && <EffectCodeModal effect={codeEffect} onClose={() => setCodeEffect(null)} />}
-
-        {effectModal && (
-          <EffectFormModal
-            mode={effectModal.mode}
-            initial={effectModal.mode === 'edit' ? effectModal.effect : undefined}
-            defaultCategoryId={categoryId}
-            categories={categories}
-            onClose={() => setEffectModal(null)}
-            onSubmit={handleSaveEffect}
-          />
-        )}
-
-        {deleteTarget && (
-          <DeleteEffectModal
-            effect={deleteTarget}
-            onClose={() => setDeleteTarget(null)}
-            onConfirm={() => handleDeleteEffect(deleteTarget)}
-          />
-        )}
-
-        {batchMoveOpen && (
-          <BatchMoveModal
-            categories={categories}
-            count={selectedIds.size}
-            target={batchTarget}
-            onTargetChange={setBatchTarget}
-            onClose={() => {
-              setBatchMoveOpen(false);
-              setBatchTarget(undefined);
-            }}
-            onConfirm={handleBatchMove}
-          />
-        )}
-
-        <ToastStack toasts={toasts} />
       </div>
+
+      {codeEffect && <EffectCodeModal effect={codeEffect} onClose={() => setCodeEffect(null)} />}
+
+      {effectModal && (
+        <EffectFormModal
+          mode={effectModal.mode}
+          initial={effectModal.mode === 'edit' ? effectModal.effect : undefined}
+          defaultCategoryId={categoryId}
+          categories={categories}
+          onClose={() => setEffectModal(null)}
+          onSubmit={handleSaveEffect}
+        />
+      )}
+
+      {deleteTarget && (
+        <DeleteEffectModal
+          effect={deleteTarget}
+          onClose={() => setDeleteTarget(null)}
+          onConfirm={() => handleDeleteEffect(deleteTarget)}
+        />
+      )}
+
+      {batchMoveOpen && (
+        <BatchMoveModal
+          categories={categories}
+          count={selectedIds.size}
+          target={batchTarget}
+          onTargetChange={setBatchTarget}
+          onClose={() => {
+            setBatchMoveOpen(false);
+            setBatchTarget(undefined);
+          }}
+          onConfirm={handleBatchMove}
+        />
+      )}
+
+      <ToastStack toasts={toasts} />
     </div>
   );
 }
