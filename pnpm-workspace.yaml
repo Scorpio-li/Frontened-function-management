@@ -37,3 +37,6 @@ catalog:
   intro.js: ^8.6.0
   xlsx: ^0.18.5
   nodemailer: ^6.10.0
+  '@imgly/background-removal': ^1.7.0
+  cesium: ^1.148.1
+  localforage: ^1.10.0

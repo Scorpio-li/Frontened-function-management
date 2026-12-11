@@ -1,15 +1,21 @@
 import { createEventBus, FeatureRegistry } from '@repo/core';
 import { activityFeature } from '@repo/feature-activity';
 import { annotationFeature } from '@repo/feature-annotation';
+import { bgRemovalFeature } from '@repo/feature-bg-removal';
+import { cesiumGlobeFeature } from '@repo/feature-cesium-globe';
 import { dashboardFeature } from '@repo/feature-dashboard';
 import { demoFeature } from '@repo/feature-demo';
+import { fullPageScrollFeature } from '@repo/feature-fullpage-scroll';
 import { guideFeature } from '@repo/feature-guide';
 import { heatmapFeature } from '@repo/feature-heatmap';
 import { i18nConverterFeature } from '@repo/feature-i18n-converter';
 import { infographicFeature } from '@repo/feature-infographic';
+import { lazyLoadFeature } from '@repo/feature-lazy-load';
+import { localStorageFeature } from '@repo/feature-local-storage';
 import { mailFeature } from '@repo/feature-mail';
 import { pdfExportFeature } from '@repo/feature-pdf-export';
 import { relationshipFeature } from '@repo/feature-relationship';
+import { routeTransitionFeature } from '@repo/feature-route-transition';
 
 const STORAGE_KEY = 'ffm:disabled-features';
 
@@ -26,6 +32,12 @@ export const featureRegistry = new FeatureRegistry([
   guideFeature,
   i18nConverterFeature,
   mailFeature,
+  bgRemovalFeature,
+  cesiumGlobeFeature,
+  fullPageScrollFeature,
+  lazyLoadFeature,
+  routeTransitionFeature,
+  localStorageFeature,
 ]);
 
 export const eventBus = createEventBus();

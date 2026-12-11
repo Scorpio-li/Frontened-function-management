@@ -59,7 +59,13 @@
 │   │   ├── feature-infographic/    # 示例功能包：AntV 信息图
 │   │   ├── feature-guide/          # 示例功能包：intro.js 新手引导
 │   │   ├── feature-i18n-converter/ # 示例功能包：JSON 与 Excel 国际化数据互转
-│   │   └── feature-mail/           # 示例功能包：Nodemailer 邮件发送（后端 /api/mail/*）
+│   │   ├── feature-mail/           # 示例功能包：Nodemailer 邮件发送（后端 /api/mail/*）
+│   │   ├── feature-bg-removal/     # 示例功能包：@imgly 本地图片抠图
+│   │   ├── feature-cesium-globe/   # 示例功能包：Cesium 3D 地球
+│   │   ├── feature-fullpage-scroll/# 示例功能包：全屏滚动与分屏切换
+│   │   ├── feature-lazy-load/      # 示例功能包：图片懒加载
+│   │   ├── feature-route-transition/# 示例功能包：路由过渡动画
+│   │   └── feature-local-storage/  # 示例功能包：localforage 本地存储
 │   └── eslint-config/            # 共享 ESLint 配置（不参与构建）
 ├── pnpm-workspace.yaml           # 工作区与依赖版本 Catalog
 ├── turbo.json                    # 任务管道与缓存策略

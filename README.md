@@ -56,6 +56,12 @@ packages/
     feature-guide/           # 示例功能：intro.js 新手引导
     feature-i18n-converter/  # 示例功能：JSON 与 Excel 国际化数据互转
     feature-mail/            # 示例功能：Nodemailer 邮件发送（需配置 SMTP）
+   feature-bg-removal/      # 示例功能：@imgly 本地图片抠图（浏览器端去背景）
+   feature-cesium-globe/    # 示例功能：Cesium 3D 地球（OSM 底图，无需 Ion Token）
+   feature-fullpage-scroll/ # 示例功能：全屏滚动与分屏切换
+   feature-lazy-load/       # 示例功能：IntersectionObserver 图片懒加载
+   feature-route-transition/# 示例功能：路由/页面切换过渡动画
+   feature-local-storage/   # 示例功能：localforage 本地存储与 TTL 封装
   eslint-config/           # 共享 ESLint 配置
   FEATURE_INTEGRATION.md   # 功能接入文档（新增功能前必读）
 ```

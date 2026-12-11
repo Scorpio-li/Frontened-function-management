@@ -3,6 +3,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react()],
+  // 仓库根目录的 .env 集中管理环境变量，Vite 默认只读 apps/web 下的 .env
+  envDir: '../..',
   server: {
     port: 5173,
     strictPort: true,
@@ -39,6 +41,12 @@ export default defineConfig({
       '@repo/feature-guide',
       '@repo/feature-i18n-converter',
       '@repo/feature-mail',
+      '@repo/feature-bg-removal',
+      '@repo/feature-cesium-globe',
+      '@repo/feature-fullpage-scroll',
+      '@repo/feature-lazy-load',
+      '@repo/feature-local-storage',
+      '@repo/feature-route-transition',
     ],
   },
 });
