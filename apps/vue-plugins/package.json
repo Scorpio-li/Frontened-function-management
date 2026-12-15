@@ -1,0 +1,30 @@
+{
+  "name": "@repo/vue-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "独立 Vue 3 插件实例应用，构建为静态产物由宿主同源 iframe 托管",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build:assets": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "css-doodle": "catalog:",
+    "fabric": "catalog:",
+    "html2canvas": "catalog:",
+    "qrcode": "catalog:",
+    "three": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  },
+  "devDependencies": {
+    "@types/qrcode": "catalog:",
+    "@types/three": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

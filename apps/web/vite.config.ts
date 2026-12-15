@@ -14,6 +14,11 @@ export default defineConfig({
         target: 'http://localhost:3001',
         changeOrigin: false,
       },
+      // 插件管理：开发态把 Vue 插件应用（5174）挂到宿主同源路径下
+      '/vue-plugins': {
+        target: 'http://localhost:5174',
+        changeOrigin: false,
+      },
     },
   },
   preview: {
@@ -47,6 +52,7 @@ export default defineConfig({
       '@repo/feature-lazy-load',
       '@repo/feature-local-storage',
       '@repo/feature-route-transition',
+      '@repo/plugin-hub',
     ],
   },
 });

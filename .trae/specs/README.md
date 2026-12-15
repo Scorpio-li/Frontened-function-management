@@ -8,3 +8,5 @@
 | -------------------------------------------------------------------- | ------------ | --------------------------------------------------- |
 | [add-account-auth-management](./add-account-auth-management/spec.md) | 已实现并验收 | P0 账号登录、账号增删改查与 admin / viewer 角色隔离 |
 | [feature-configuration](./feature-configuration/spec.md)             | 需求文档     | 功能配置：功能列表、启停、导航联动、权限与实现步骤  |
+| [add-vue-plugin-hub](./add-vue-plugin-hub/spec.md)                   | 已实现并验收 | 一级菜单「插件管理」与 Vue 3 插件实例 iframe 接入   |
+| [add-plugin-libraries-to-hub](./add-plugin-libraries-to-hub/spec.md) | 已实现并验收 | 组件库插件：11 个外部模块登记与 6 个可运行实例      |

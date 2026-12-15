@@ -1,0 +1,21 @@
+# Checklist
+
+- [x] 侧边栏出现一级菜单「插件管理」，可折叠，与「功能管理」「CSS 效果」平级
+- [x] 子菜单包含「插件总览」与 `vue-counter`、`vue-todo`、`vue-progress` 三个入口
+- [x] `/plugins` 总览展示 3 张插件卡片，包含名称、说明、版本、Vue 3 标签与打开按钮
+- [x] `/plugins/:pluginId` 通过同源 iframe 加载对应 Vue 视图，iframe 有固定高度与 sandbox 限制
+- [x] iframe 加载完成收到 `ffm:vue-plugin-ready` 后结束加载态，且校验 `event.origin`
+- [x] 8 秒未握手时展示超时提示，可重新加载或新窗口打开
+- [x] 访问不存在的 pluginId 时展示空状态与返回入口
+- [x] Vue 应用使用 hash 路由，资源 base 为 `/vue-plugins/vue-demo/`，不污染宿主路由
+- [x] 计数器可增减/重置并实时显示计算值
+- [x] 待办可新增、勾选、删除，刷新 iframe 后数据仍在（localStorage）
+- [x] 数据看板柱状图随切换数据更新
+- [x] `pnpm dev` 同时启动宿主与 Vue 应用，`/vue-plugins` 代理生效
+- [x] `pnpm build` 先生成 `apps/web/public/vue-plugins/vue-demo/`，构建后 `apps/web/dist/vue-plugins/vue-demo/index.html` 存在
+- [x] `apps/web/public/vue-plugins/` 已被 `.gitignore` 忽略，未提交构建产物
+- [x] 未将 Vue 打包进宿主主 chunk（iframe 隔离）
+- [x] 样式均使用 `ffm-plugin-hub-` 前缀，无全局 CSS 污染
+- [x] README、AGENTS.md、FEATURE_INTEGRATION.md、specs 索引已同步
+- [x] `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build` 全部通过
+- [x] viewer 账号可正常访问插件管理（只读，无写操作）

@@ -20,7 +20,7 @@ cp apps/server/.env.example apps/server/.env.local   # 然后把 FFM_ADMIN_PASSW
 pnpm dev
 ```
 
-`pnpm dev` 会同时启动前端（http://localhost:5173）与后端（http://localhost:3001），前端通过 Vite 代理访问 `/api`。
+`pnpm dev` 会同时启动前端（http://localhost:5173）、后端（http://localhost:3001）与 Vue 插件应用（http://localhost:5174），前端通过 Vite 代理访问 `/api` 与 `/vue-plugins`。
 
 打开 http://localhost:5173 会跳转到登录页。管理员用户名默认 `admin`，密码由本地 `apps/server/.env.local` 中的 `FFM_ADMIN_PASSWORD` 决定——**请不要把真实密码写入仓库中的任何文件**。
 
@@ -32,18 +32,36 @@ pnpm dev
 - 管理员在新增或编辑效果时，可点击「运行代码」直接用当前 HTML / CSS / JS 生成预览（修改代码后重新运行即可）；可填写 CDN 链接（每行一个，`.css` 或 `<link>` 作为样式引入，其余作为脚本引入）。
 - 需要图片的效果可在表单中上传素材（PNG / JPEG / GIF / WebP，单张 ≤ 5MB），素材只属于当前效果，可重命名、删除，并可一键插入到 HTML / CSS 代码；图片与索引保存在 `apps/server/data/css-effect-assets/`，属本地数据，不入库。
 
+## 插件管理模块
+
+- 与「功能管理」「CSS 效果」平级的一级菜单，入口为 `/plugins`，集中展示非 React 技术栈插件。
+- 当前内置 3 个 Vue 3 插件实例：响应式计数器（`/plugins/vue-counter`）、待办清单（`/plugins/vue-todo`）、数据看板（`/plugins/vue-progress`）。
+- Vue 插件由独立的 `apps/vue-plugins`（Vite + Vue Router hash 模式）构建为静态产物，放在 `apps/web/public/vue-plugins/vue-demo/`，宿主通过同源 iframe 加载；开发态由 Vite 代理 `/vue-plugins` → `http://localhost:5174`。
+- iframe 使用最小权限 sandbox，加载完成后由插件发送 `ffm:vue-plugin-ready` 消息，宿主校验来源与 `pluginId` 后结束加载态；8 秒未握手会展示重试提示。
+- 构建产物目录已被 `.gitignore` 忽略；单独构建插件产物可执行 `pnpm --filter @repo/vue-plugins build:assets`。
+
+### 组件库插件
+
+「插件管理 → 组件库插件」（`/plugins/libraries`）登记了外部仓库 `feature-plugins-libraries` 的 11 个模块：
+
+- 可运行实例（同源 iframe）：html2canvas 截图、qrcode 二维码、fabric 签名、CSS-Doodle 动画、Three.js 3D、Canvas 数据转图片。
+- 本地运行说明：webpackPlugin、jestDemo、mockDemo、plop、nodeCli，只展示元数据、源码路径、运行命令与核心代码片段。
+- 可运行实例在 `apps/vue-plugins/src/views/libraries/` 中重建，外部旧工程代码不复制进本仓库。
+
 ## 目录结构
 
 ```text
 apps/
   web/                     # 插件化宿主应用（首页、功能管理、账号管理）
   server/                  # 本地 Node 后端：认证与账号 API（data/ 为本地数据，不入库）
+  vue-plugins/             # 独立 Vue 3 插件实例应用（构建产物由宿主 iframe 托管）
 packages/
   core/                    # 功能注册表、事件总线、React 运行时
   contracts/               # 前后端共享的角色、账号 DTO、错误码与校验常量
   ui/                      # 共享组件与设计令牌
   utils/                   # 通用工具
   css-effect/              # 平台模块：CSS 效果 / 动画 / ECharts 资产库（与功能管理平级）
+  plugin-hub/              # 平台模块：插件管理（Vue 插件注册、iframe 运行与握手）
   features/                # 所有功能包（feature-*）统一收在此目录
     feature-dashboard/       # 示例功能：概览
     feature-activity/        # 示例功能：活动流
@@ -68,19 +86,19 @@ packages/
 
 ## 常用命令
 
-| 命令                              | 说明                            |
-| --------------------------------- | ------------------------------- |
-| `pnpm dev`                        | 同时启动前后端（5173 / 3001）   |
-| `pnpm build`                      | 构建全部包与应用                |
-| `pnpm lint`                       | ESLint 检查                     |
-| `pnpm typecheck`                  | TypeScript 类型检查             |
-| `pnpm test`                       | Vitest 单元测试                 |
-| `pnpm check`                      | lint + typecheck + test + build |
-| `pnpm format`                     | Prettier 格式化                 |
-| `pnpm --filter @repo/server dev`  | 只启动后端（读取 `.env.local`） |
-| `pnpm --filter @repo/server test` | 只运行后端测试                  |
-| `pnpm --filter @repo/web dev`     | 只启动前端宿主                  |
-| `pnpm changeset`                  | 创建变更记录                    |
+| 命令                              | 说明                                        |
+| --------------------------------- | ------------------------------------------- |
+| `pnpm dev`                        | 同时启动前后端（5173 / 3001）               |
+| `pnpm build`                      | 构建全部包与应用（先构建 Vue 插件静态产物） |
+| `pnpm lint`                       | ESLint 检查                                 |
+| `pnpm typecheck`                  | TypeScript 类型检查                         |
+| `pnpm test`                       | Vitest 单元测试                             |
+| `pnpm check`                      | lint + typecheck + test + build             |
+| `pnpm format`                     | Prettier 格式化                             |
+| `pnpm --filter @repo/server dev`  | 只启动后端（读取 `.env.local`）             |
+| `pnpm --filter @repo/server test` | 只运行后端测试                              |
+| `pnpm --filter @repo/web dev`     | 只启动前端宿主                              |
+| `pnpm changeset`                  | 创建变更记录                                |
 
 ## 账号与权限
 

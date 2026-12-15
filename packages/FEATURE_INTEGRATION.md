@@ -101,6 +101,10 @@ export function LegacyToolPage() {
 2. 产物放到 `apps/web/public/legacy/<id>/` 或独立部署。
 3. 在 React 功能包中用 iframe 加载入口 HTML。
 
+本仓库真实示例：`apps/vue-plugins`（Vue 3 + Vite + hash 路由）将产物输出到 `apps/web/public/vue-plugins/vue-demo/`，由平台模块 `packages/plugin-hub` 的「插件管理」页面通过同源 iframe 加载；开发态宿主 Vite 代理 `/vue-plugins` → `http://localhost:5174`，`pnpm dev` 会同时启动两边，`pnpm build` 会先构建插件静态产物。插件加载完成后通过 `postMessage({ type: 'ffm:vue-plugin-ready', pluginId })` 通知宿主结束加载态。
+
+旧工程 / 零散库示例的接入方式：不直接复制旧代码，而是在 `packages/plugin-hub/src/libraryPlugins.ts` 登记元数据（源码路径、运行命令、代码片段、是否可运行），可浏览器运行的能力在 `apps/vue-plugins/src/views/libraries/` 重建为实例；构建 / Node / CLI 类模块只做说明页，避免旧依赖与宿主冲突。
+
 **方式 B：Vue Custom Element（适合小型组件）**
 
 用 `defineCustomElement` 将 Vue 组件编译为 Web Component，在 React 中通过 ref 挂载：

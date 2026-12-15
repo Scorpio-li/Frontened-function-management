@@ -40,15 +40,17 @@
 │   │       ├── auth/             # 认证上下文、登录态恢复、RequireAuth / RequireAdmin
 │   │       ├── components/AppShell.tsx
 │   │       └── pages/            # 宿主自身页面（首页、登录、账号管理、功能配置、404）
-│   └── server/                   # 本地 Node 后端：认证与账号管理 API（Fastify）
-│       ├── src/                  # app / config / store / session / password 与测试
-│       └── data/                 # 账号 JSON 存储目录（本地生成，已被 .gitignore 忽略）
+│   ├── server/                   # 本地 Node 后端：认证与账号管理 API（Fastify）
+│   │   ├── src/                  # app / config / store / session / password 与测试
+│   │   └── data/                 # 账号 JSON 存储目录（本地生成，已被 .gitignore 忽略）
+│   └── vue-plugins/              # 独立 Vue 3 插件实例应用（构建为静态产物供宿主 iframe 托管）
 ├── packages/
 │   ├── core/                     # 插件内核：FeatureRegistry / EventBus / React 运行时
 │   ├── contracts/                # 前后端共享的账号、角色、DTO、错误码与校验常量
 │   ├── ui/                       # 共享 UI 组件与设计令牌
 │   ├── utils/                    # 通用工具函数
 │   ├── css-effect/               # 平台模块：CSS 效果 / 动画 / ECharts 资产库（与功能管理平级）
+│   ├── plugin-hub/               # 平台模块：插件管理（Vue 插件注册、同源 iframe 运行与握手）
 │   ├── features/                 # 所有功能包（feature-*）统一收在此目录
 │   │   ├── feature-dashboard/      # 示例功能包：概览
 │   │   ├── feature-activity/       # 示例功能包：活动流（演示事件总线）
@@ -77,8 +79,8 @@
 
 ```bash
 pnpm install                # 安装依赖（新增/删除包后必须执行）
-pnpm dev                    # 同时启动前端（5173）与后端（3001）
-pnpm build                  # 构建全部工作区包与宿主
+pnpm dev                    # 同时启动前端（5173）、后端（3001）与 Vue 插件（5174）
+pnpm build                  # 先构建 Vue 插件静态产物，再构建全部工作区包与宿主
 pnpm lint                   # ESLint 全量检查
 pnpm typecheck              # TypeScript 类型检查
 pnpm test                   # Vitest 单元测试
@@ -143,7 +145,9 @@ export const demoFeature = defineFeature({
 - 宿主在 [App.tsx](apps/web/src/App.tsx) 中根据注册表动态生成 `<Route>`，停用的功能不会生成路由。
 - 侧边栏导航同样来自注册表，多路由功能显示功能名作为分组标题，单路由功能直接显示功能名。
 - 启停状态保存在 `localStorage` 的 `ffm:disabled-features` 键中；该键只存停用列表。
-- **平台模块**（如 CSS 效果）与「功能管理」在侧边栏平级，**不进入** `FeatureRegistry`：在 [platforms.ts](apps/web/src/platforms.ts) 注册，模块自身提供绝对路由与 `useNavItems` 动态子菜单，由 `AppShell` 的 `PlatformNavGroup` 渲染。平台模块代码放在 `packages/css-effect` 这类独立目录，不放进 `packages/features`。
+- **平台模块**（如 CSS 效果、插件管理）与「功能管理」在侧边栏平级，**不进入** `FeatureRegistry`：在 [platforms.ts](apps/web/src/platforms.ts) 注册，模块自身提供绝对路由与 `useNavItems` 动态子菜单，由 `AppShell` 的 `PlatformNavGroup` 渲染。平台模块代码放在 `packages/css-effect`、`packages/plugin-hub` 这类独立目录，不放进 `packages/features`。
+- **Vue 等异构插件**：Vue 项目独立放在 `apps/vue-plugins`，构建产物输出到 `apps/web/public/vue-plugins/`（已忽略），宿主通过同源 iframe 加载；开发态由 Vite 代理 `/vue-plugins` → `http://localhost:5174`。不要把 Vue 打进宿主 React 包。
+- **组件库插件**：旧工程 / 第三方库示例统一登记在 `packages/plugin-hub/src/libraryPlugins.ts`；可浏览器运行的模块在 `apps/vue-plugins/src/views/libraries/` 重建为实例并通过 iframe 运行，构建/CLI 类模块只登记元数据、源码路径、运行命令与代码片段，不复制外部仓库代码。
 
 ### 5.3 跨模块通信
 

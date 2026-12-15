@@ -2,6 +2,7 @@ node_modules
 dist
 coverage
 .turbo
+apps/web/public/vue-plugins
 pnpm-lock.yaml
 .husky/_
 CHANGELOG.md

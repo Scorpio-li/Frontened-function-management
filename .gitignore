@@ -21,6 +21,9 @@ coverage/
 # local runtime data
 apps/server/data/
 
+# generated Vue plugin assets (built from apps/vue-plugins)
+apps/web/public/vue-plugins/
+
 # logs & os
 *.log
 .DS_Store

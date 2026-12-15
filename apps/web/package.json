@@ -15,6 +15,7 @@
     "@repo/contracts": "workspace:*",
     "@repo/core": "workspace:*",
     "@repo/css-effect": "workspace:*",
+    "@repo/plugin-hub": "workspace:*",
     "@repo/feature-activity": "workspace:*",
     "@repo/feature-bg-removal": "workspace:*",
     "@repo/feature-cesium-globe": "workspace:*",
